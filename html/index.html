@@ -1,0 +1,2396 @@
+<!doctype html>
+<html lang="es" style="background:transparent !important;">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zyra Store Admin Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body style="background:transparent !important;">
+  <div id="app" class="hidden">
+    <!-- Transparent outside so the world is visible -->
+    <div class="backdrop"></div>
+
+    <div class="frame">
+      <div class="tablet" role="dialog" aria-label="Zyra Store Admin Panel">
+        <div class="tabletBezel">
+          <div class="tabletCam" aria-hidden="true"></div>
+          <div class="tabletScreen">
+            <div id="cardRoot" class="card">
+              <div class="left loginHero">
+                <div class="heroGlow" aria-hidden="true"></div>
+                <div class="loginGateMark" aria-hidden="true">
+                  <img src="img/zyra_logo.png" alt="" class="logoImg" />
+                </div>
+                <div class="brand heroBrand">
+                  <div class="brandKicker">Sunshine RP · Staff Gate</div>
+                  <div class="brandTitle">ZYRA</div>
+                  <div class="brandSub">ADMIN ACCESS</div>
+                </div>
+                <div class="loginFeatureGrid" aria-hidden="true">
+                  <div class="loginFeature"><b>01</b><span>Mapa en vivo</span></div>
+                  <div class="loginFeature"><b>02</b><span>Multi stream</span></div>
+                  <div class="loginFeature"><b>03</b><span>Anti-Cheat</span></div>
+                </div>
+                <div class="loginStatusPill" aria-hidden="true"><i></i> Sesión staff cifrada</div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="right">
+                <div id="stage-login" class="stage">
+                  <div class="loginTopAccent" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="titleRow loginTitleRow">
+                    <div class="iconUsers loginKeyIcon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="overflow: visible;">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" />
+                        <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+                        <path class="lock-upper-body" d="M8 11v-4a4 4 0 1 1 8 0v4" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="title">Acceso staff</div>
+                      <div class="subtitle">Introduce tus credenciales para entrar al panel</div>
+                    </div>
+                  </div>
+
+                  <div class="form">
+                    <div class="field">
+                      <span class="fieldLabel">Usuario</span>
+                      <input id="username" type="text" placeholder="Tu usuario staff" autocomplete="off" />
+                    </div>
+
+                    <div class="field">
+                      <span class="fieldLabel">Contraseña</span>
+                      <div class="passwordWrap">
+                        <input id="password" type="password" placeholder="••••••••" autocomplete="off" />
+                        <button id="togglePass" class="eye" type="button" title="Mostrar/Ocultar">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <label class="remember">
+                      <input id="remember" type="checkbox" />
+                      <span>Recordar cuenta en este PC</span>
+                    </label>
+
+                    <button id="btnEnter" class="btnPrimary" type="button">
+                      <span class="btnText">ENTRAR AL PANEL</span>
+                    </button>
+                    <div class="loginFootNote">Por defecto: interfaz blanco y negro · configurable en Ajustes</div>
+                  </div>
+                </div>
+
+                <div id="stage-panel" class="stage hidden">
+                  <div class="dashboard">
+                    <aside class="side">
+                      <div class="sideBrand" aria-hidden="true"><img src="img/zyra_logo.png" alt="Zyra Store" class="sideBrandImg" /></div>
+                      <nav class="sideNav">
+                        <button class="sideBtn isActive" data-view="home" title="Dashboard" aria-label="Dashboard">
+                          <svg class="sideIcon home-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path class="roof" d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                            <path class="house" d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                            <path class="door" d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                          </svg>
+                          <span class="sideBtnLabel">Dashboard</span>
+                        </button>
+                        <button class="sideBtn" data-view="players" title="Jugadores" aria-label="Jugadores">
+                          <svg class="sideIcon users-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <g class="user-primary">
+                              <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+                              <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+                            </g>
+                            <g class="user-secondary">
+                              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                              <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
+                            </g>
+                          </svg>
+                          <span class="sideBtnLabel">Jugadores</span>
+                        </button>
+                        <button class="sideBtn" data-view="groups" title="Grupos" aria-label="Grupos">
+                          <svg class="sideIcon users-group-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <g class="user-center">
+                              <path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                              <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" />
+                            </g>
+                            <g class="user-right">
+                              <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                              <path d="M17 10h2a2 2 0 0 1 2 2v1" />
+                            </g>
+                            <g class="user-left">
+                              <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                              <path d="M3 13v-1a2 2 0 0 1 2 -2h2" />
+                            </g>
+                          </svg>
+                          <span class="sideBtnLabel">Grupos</span>
+                        </button>
+                        <button class="sideBtn" data-view="bans" title="Sanciones" aria-label="Sanciones">
+                          <svg class="sideIcon shield-check-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible;">
+                            <path class="shield-body" d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+                            <path class="shield-check" d="M15 19l2 2l4 -4" />
+                          </svg>
+                          <span class="sideBtnLabel">Sanciones</span>
+                        </button>
+                        <button class="sideBtn" data-view="console" title="Consola" aria-label="Consola">
+                          <svg class="sideIcon terminal-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible;">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path class="terminal-chevron" d="M5 7l5 5l-5 5" />
+                            <path class="cursor-line" d="M12 19l7 0" />
+                          </svg>
+                          <span class="sideBtnLabel">Consola</span>
+                        </button>
+                        <button class="sideBtn" data-view="anticheat" title="Anti-Cheat" aria-label="Anti-Cheat">
+                          <svg class="sideIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 3 5 5.8v5.4c0 4.6 3.1 8.8 7 10 3.9-1.2 7-5.4 7-10V5.8L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                            <path d="M12 7.2v7.2M10.2 9.8 12 7.8l1.8 2M10.4 16.4h3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          <span class="sideBtnLabel">Anti-Cheat</span>
+                        </button>
+                        <button class="sideBtn" data-view="livemap" title="Mapa en vivo" aria-label="Mapa en vivo">
+                          <svg class="sideIcon locate-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible;">
+                            <g class="locate-crosshairs">
+                              <line x1="2" x2="5" y1="12" y2="12" />
+                              <line x1="19" x2="22" y1="12" y2="12" />
+                              <line x1="12" x2="12" y1="2" y2="5" />
+                              <line x1="12" x2="12" y1="19" y2="22" />
+                            </g>
+                            <circle cx="12" cy="12" r="7" />
+                            <circle class="locate-target" cx="12" cy="12" r="3" fill="currentColor" />
+                          </svg>
+                          <span class="sideBtnLabel">Mapa en vivo</span>
+                        </button>
+                        <button class="sideBtn" data-view="multistream" title="Multi Stream" aria-label="Multi Stream">
+                          <svg class="sideIcon layout-dashboard-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible;">
+                            <rect class="rect-1" width="7" height="9" x="3" y="3" rx="1" />
+                            <rect class="rect-2" width="7" height="5" x="14" y="3" rx="1" />
+                            <rect class="rect-3" width="7" height="9" x="14" y="12" rx="1" />
+                            <rect class="rect-4" width="7" height="5" x="3" y="16" rx="1" />
+                          </svg>
+                          <span class="sideBtnLabel">Multi Stream</span>
+                        </button>
+                      </nav>
+
+                      <div class="sideBottom">
+                        <button id="settingsSideBtn" class="sideBtn" data-view="settings" title="Settings" aria-label="Settings">
+                          <svg class="sideIcon gear-icon-svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.67" stroke-linecap="square" stroke-miterlimit="10" aria-hidden="true" style="overflow: visible;">
+                            <g class="gear-rotator" style="transform-origin: 50% 50%; transform-box: fill-box;">
+                              <circle class="gear-center" cx="16" cy="16" r="5" />
+                              <path class="gear-body" d="m30,17.5v-3l-3.388-1.355c-.25-.933-.617-1.815-1.089-2.633l1.436-3.351-2.121-2.121-3.351,1.436c-.817-.472-1.7-.838-2.633-1.089l-1.355-3.388h-3l-1.355,3.388c-.933.25-1.815.617-2.633,1.089l-3.351-1.436-2.121,2.121 1.436,3.351c-.472.817-.838,1.7-1.089,2.633l-3.388,1.355v3l3.388,1.355c.25.933.617,1.815,1.089,2.633l-1.436,3.351 2.121,2.121 3.351-1.436c.817.472 1.7.838 2.633,1.089l1.355,3.388h3l1.355-3.388c.933-.25 1.815-.617 2.633-1.089l3.351,1.436 2.121-2.121-1.436-3.351c.472-.817.838-1.7 1.089-2.633l3.388-1.355Z" />
+                            </g>
+                          </svg>
+                          <span class="sideBtnLabel">Settings</span>
+                        </button>
+                        <button class="sideBtn sideBtnClose" data-action="close" title="Cerrar" aria-label="Cerrar">
+                          <svg class="sideIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6.2 6.2 17.8 17.8M17.8 6.2 6.2 17.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                          </svg>
+                          <span class="sideBtnLabel">Cerrar</span>
+                        </button>
+                      </div>
+                    </aside>
+
+                    <main class="main">
+                      <header class="topbar">
+                        <div class="topTitle">
+                          <span class="topHome" id="topTitleText">Home</span>
+                        </div>
+                        <div class="topRight">
+                          <div class="pill">
+                            <span class="pillNum" id="statOnline">0</span>
+                            <span class="pillLbl">Current online</span>
+                          </div>
+                          <div class="pill">
+                            <span class="pillNum" id="statBans">0</span>
+                            <span class="pillLbl">Bans count</span>
+                          </div>
+                          <button id="btnOpenQuickMenu" class="btnSmall" type="button">ABRIR MENÚ DE ADMINISTRACIÓN</button>
+                        </div>
+                      </header>
+
+                      <section id="view-home" class="grid view">
+                        <div class="cardSm">
+                          <div class="cardSmIcon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="zyIconSvg zyIconUser" style="width:32px;height:32px;overflow:visible;">
+                              <path class="user-avatar" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                              <circle class="user-head" cx="12" cy="7" r="4"></circle>
+                            </svg>
+                          </div>
+                          <div>
+                            <div class="cardSmVal" id="statOnlineCard">1</div>
+                            <div class="cardSmLbl">Current online</div>
+                          </div>
+                        </div>
+                        <div class="cardSm">
+                          <div class="cardSmIcon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M5 16 3.2 6.5l5 3.2L12 4l3.8 5.7 5-3.2L19 16H5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 19h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                          </div>
+                          <div>
+                            <div class="cardSmVal">Owner</div>
+                            <div class="cardSmLbl">Role</div>
+                          </div>
+                        </div>
+                        <div class="cardSm">
+                          <div class="cardSmIcon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="zyIconSvg zyIconUserX" style="width:24px;height:24px;overflow:visible;">
+                              <g class="user-x-body" style="transform-origin:50% 50%;">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                              </g>
+                              <g class="user-x-cross" style="transform-origin:19.5px 10.5px;">
+                                <line x1="17" y1="8" x2="22" y2="13"></line>
+                                <line x1="22" y1="8" x2="17" y2="13"></line>
+                              </g>
+                            </svg>
+                          </div>
+                          <div>
+                            <div class="cardSmVal" id="statBansCard">0</div>
+                            <div class="cardSmLbl">Bans count</div>
+                          </div>
+                        </div>
+                      </section>
+
+                      <section id="view-players" class="view hidden">
+                        <div class="zyPlayersHead">
+                          <div class="zyPlayersHeadLeft">
+                            <div class="zyPlayersKicker">Zyra Store</div>
+                            <div class="zyPlayersTitle">Players</div>
+                            <div class="zyPlayersSub">Lista de jugadores · gestión staff</div>
+                          </div>
+                          <div class="zyPlayersCount" id="playersCountBadge">0</div>
+                        </div>
+
+                        <div class="playersTop">
+                          <div class="playersSearch">
+                            <svg class="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="11" cy="11" r="7"></circle>
+                              <path d="M21 21l-4.3-4.3"></path>
+                            </svg>
+                            <input id="playersSearch" type="text" placeholder="Buscar por ID o nombre..." autocomplete="off" />
+                          </div>
+
+                          <div class="playersFilters" role="tablist" aria-label="Players filter">
+                            <button id="fltAll" class="filterBtn isActive" type="button">ALL</button>
+                            <button id="fltOnline" class="filterBtn" type="button">ONLINE</button>
+                            <button id="fltOffline" class="filterBtn" type="button">OFFLINE</button>
+                          </div>
+                        </div>
+
+                        <div class="zyPlayersCols" aria-hidden="true">
+                          <span>Jugador</span>
+                          <span>Estado</span>
+                          <span>Ping</span>
+                          <span>Acciones</span>
+                        </div>
+
+                        <div id="playersList" class="playersList" aria-label="Players list"></div>
+                        <div id="playersEmpty" class="playersEmpty hidden">No se encontraron jugadores.</div>
+                      </section>
+
+
+                      <section id="view-bans" class="view hidden">
+                        <div class="playersTop bansTop">
+                          <div class="playersSearch bansSearch">
+                            <svg class="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="11" cy="11" r="7"></circle>
+                              <path d="M21 21l-4.3-4.3"></path>
+                            </svg>
+                            <input id="bansSearch" type="text" placeholder="Buscar por nombre o identificador..." />
+                          </div>
+
+                          <div class="playersFilters" role="tablist" aria-label="Bans filter">
+                            <button id="banFltAll" class="filterBtn isActive" type="button">ALL</button>
+                            <button id="banFltPermanent" class="filterBtn" type="button">PERMANENT</button>
+                            <button id="banFltDate" class="filterBtn" type="button">DATE</button>
+                          </div>
+                        </div>
+
+                        <div id="bansList" class="bansList" aria-label="Bans list"></div>
+                        <div id="bansEmpty" class="playersEmpty hidden">No hay baneos disponibles.</div>
+                      </section>
+
+                      <section id="view-groups" class="view hidden">
+                        <div class="groupsHeader">
+                          <div>
+                            <div class="groupsTitleRow"><span class="groupsIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="zyIconSvg zyIconUser" style="width:22px;height:22px;display:inline-block;vertical-align:middle;"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><g class="user-avatar" style="transform-origin:50% 50%;"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></g></svg></span><span>Groups</span></div>
+                            <div class="groupsSub">Crea grupos, activa permisos y asigna cada staff en su grupo.</div>
+                          </div>
+                          <button id="groupsCreateBtn" class="btnSmall" type="button" style="display:inline-flex;align-items:center;gap:6px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="zyIconSvg zyIconUserPlus" style="width:18px;height:18px;display:inline-block;vertical-align:middle;"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><g class="user-avatar" style="transform-origin:50% 50%;"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4"/></g><g class="plus-sign" style="transform-origin:19px 19px;"><path d="M16 19h6"/><path d="M19 16v6"/></g></svg>Crear grupo</button>
+                        </div>
+                        <div id="groupsGrid" class="groupsGrid"></div>
+                        <div id="groupsEmpty" class="tableEmpty hidden">No hay grupos disponibles.</div>
+                      </section>
+
+                      <div id="groupEditorModal" class="overlayModal hidden" aria-hidden="true">
+                        <div class="overlayCard groupEditorCard">
+                          <div class="overlayTop">
+                            <div>
+                              
+                            </div>
+                            <button id="groupEditorClose" class="iconBtn" type="button">✕</button>
+                          </div>
+                          <div class="groupEditorBody">
+                            <div>
+                              <label class="field"><input id="groupNameInput" type="text" placeholder="Nombre del grupo" /></label>
+                              <div class="groupSectionTitle">Permisos</div>
+                              <div id="groupPermsList" class="groupPermsList"></div>
+                            </div>
+                            <div>
+                              <div class="groupSectionTitle">Staff asignado</div>
+                              <div id="groupStaffAssignList" class="groupStaffAssignList"></div>
+                            </div>
+                          </div>
+                          <div class="overlayActions">
+                            <button id="groupDeleteBtn" class="btnDangerOutline btnWide" type="button">Eliminar</button>
+                            <button id="groupCancelBtn" class="btnGhost btnWide" type="button">Cancelar</button>
+                            <button id="groupSaveBtn" class="btnPrimary btnWide" type="button">Guardar</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <section id="view-console" class="view hidden">
+                        <div class="consoleDashboard">
+                          <div class="serverStatsGrid">
+                            <div class="serverStatCard"><span class="statIcon">⚙</span><div><b id="statResources">0</b><small>Total resources</small></div></div>
+                            <div class="serverStatCard"><span class="statIcon">🖥</span><div><b id="statCpu">0%</b><small>CPU usage</small></div></div>
+                            <div class="serverStatCard"><span class="statIcon">👥</span><div><b id="statPlayers">0/0</b><small>Players</small></div></div>
+                            <div class="serverStatCard"><span class="statIcon">🧠</span><div><b id="statMemory">0 MB</b><small>RAM usage</small></div></div>
+                            <div class="serverStatCard"><span class="statIcon">📦</span><div><b id="statStopped">0</b><small>Stopped res.</small></div></div>
+                            <div class="serverStatCard"><span class="statIcon">📡</span><div><b id="statTick">OK</b><small>Server status</small></div></div>
+                          </div>
+                          <div class="consoleLayout">
+                            <div class="consolePanel">
+                              <div class="consoleHead">
+                                <div class="consoleTitleWrap">
+                                  <div class="consoleTitle">Console</div>
+                                  <div class="consoleSub">Live server activity · numbered like VS Code</div>
+                                </div>
+                                <button id="consoleDownloadLog" class="downloadLogBtn" type="button">⬇ Download log</button>
+                              </div>
+                              <div id="liveConsole" class="liveConsole" aria-label="Live console"></div>
+                              <div class="consoleCommandBar">
+                                <span class="consolePrompt">$</span>
+                                <input id="consoleCommandInput" type="text" placeholder="ensure / stop / start / restart &lt;resource&gt;" autocomplete="off" />
+                                <button id="consoleCommandSend" class="consoleCommandSend" type="button">Run</button>
+                              </div>
+                            </div>
+
+                            <div class="resourcesPanel">
+                              <div class="resourcesHead">
+                                <div class="resourcesTitle">Resources</div>
+                                <div class="resourcesSearchWrap">
+                                  <input id="resourceSearch" type="text" placeholder="Buscar resource..." />
+                                  <button id="resourceRefresh" class="resourceRefreshBtn" type="button" title="Actualizar">↻</button>
+                                </div>
+                              </div>
+                              <div id="resourcesList" class="resourcesList"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </section>
+
+                      <section id="view-livemap" class="view hidden">
+                        <div class="lmWrap">
+                          <div class="lmHeader">
+                            <div>
+                              <div class="lmTitle">Mapa en vivo</div>
+                              <div class="lmSub">Ubicación real de los jugadores · el tono indica las marcas del anti-cheat.</div>
+                            </div>
+                            <div class="lmTools">
+                              <span class="lmCount" id="lmCount">0 jugadores</span>
+                              <button id="lmRefresh" class="acRefreshBtn" title="Actualizar">↻</button>
+                            </div>
+                          </div>
+                          <div class="lmLegend">
+                            <span class="lmLg"><i class="lmSw lg0"></i> Limpio</span>
+                            <span class="lmLg"><i class="lmSw lg1"></i> 1–2 marcas</span>
+                            <span class="lmLg"><i class="lmSw lg2"></i> 3–4 marcas</span>
+                            <span class="lmLg"><i class="lmSw lg3"></i> 5+ marcas</span>
+                            <span class="lmLg"><i class="lmSw lgStaff"></i> Staff</span>
+                          </div>
+                          <div class="lmBody">
+                            <div class="lmMap" id="lmMap">
+                              <svg id="lmSvg" viewBox="0 0 1000 1200" preserveAspectRatio="xMidYMid meet">
+                                <g id="lmBase"></g>
+                                <g id="lmDots"></g>
+                              </svg>
+                            </div>
+                            <div class="lmSide">
+                              <input id="lmSearch" class="acSearch" placeholder="Buscar jugador…">
+                              <div class="lmList" id="lmList"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </section>
+
+
+                      <section id="view-multistream" class="view hidden">
+                        <div class="msWrap">
+                          <div class="msMain">
+                            <div class="msHeader">
+                              <div>
+                                <div class="msTitle">Multi Stream</div>
+                                <div class="msSub">Selecciona jugadores para ver sus pantallas en vivo. 1 grande, 2 mitad/mitad y más jugadores en grid automático.</div>
+                              </div>
+                              <div class="msTools">
+                                <span class="msCount" id="msCount">0 streams</span>
+                                <button id="msClear" class="acRefreshBtn" type="button" title="Quitar todos">×</button>
+                              </div>
+                            </div>
+                            <div id="msGrid" class="msGrid msEmptyGrid">
+                              <div class="msEmpty">
+                                <div class="msEmptyIcon">▣</div>
+                                <div>Selecciona jugadores de la lista derecha para ver su pantalla.</div>
+                              </div>
+                            </div>
+                          </div>
+                          <aside class="msSide">
+                            <div class="msSearchWrap">
+                              <input id="msSearch" type="text" placeholder="Buscar jugador..." autocomplete="off" />
+                              <span>⌕</span>
+                            </div>
+                            <div id="msPlayerList" class="msPlayerList"></div>
+                          </aside>
+                        </div>
+                      </section>
+
+                      <section id="view-anticheat" class="view hidden">
+                        <div class="acWrap">
+                          <div class="acHeader acHeaderHero">
+                            <div class="acTitleWrap">
+                              <div class="acShieldMark" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                              </div>
+                              <div>
+                                <div class="acKicker">Zyra Shield</div>
+                                <div class="acTitle">Anti-Cheat</div>
+                                <div class="acSub">Detección, control y respuesta automática para tu servidor.</div>
+                              </div>
+                            </div>
+                            <div class="acMaster">
+                              <div class="acMasterMeta">
+                                <span class="acMasterLabel">Escudo</span>
+                                <span id="acStatusText">Comprobando…</span>
+                              </div>
+                              <label class="acSwitch"><input type="checkbox" id="acMasterToggle"><span class="acSlider"></span></label>
+                            </div>
+                          </div>
+
+                          <div class="acSubnav">
+                            <button class="acSubBtn active" data-actab="live">En vivo</button>
+                            <button class="acSubBtn" data-actab="detections">Detecciones</button>
+                            <button class="acSubBtn" data-actab="spawns">Spawns</button>
+                            <button class="acSubBtn" data-actab="weapons">Armas</button>
+                            <button class="acSubBtn" data-actab="logging">Logs</button>
+                            <button class="acSubBtn" data-actab="thresholds">Umbrales</button>
+                            <button class="acSubBtn" data-actab="general">General</button>
+                            <button class="acSubBtn" data-actab="actions">Acciones</button>
+                            <button class="acSubBtn" data-actab="events">Eventos</button>
+                          </div>
+
+                          <div id="actab-live" class="acTab">
+                            <div class="acStatsRow">
+                              <div class="acStatCard">
+                                <div class="acStatIcon" aria-hidden="true">⚡</div>
+                                <div class="acStatNum" id="acStatTotal">0</div>
+                                <div class="acStatLabel">Detecciones</div>
+                              </div>
+                              <div class="acStatCard">
+                                <div class="acStatIcon" aria-hidden="true">◌</div>
+                                <div class="acStatNum" id="acStatPurged">0</div>
+                                <div class="acStatLabel">Entidades purgadas</div>
+                              </div>
+                              <div class="acStatCard">
+                                <div class="acStatIcon" aria-hidden="true">▣</div>
+                                <div class="acStatNum" id="acStatBans">0</div>
+                                <div class="acStatLabel">Sanciones auto</div>
+                              </div>
+                            </div>
+                            <div class="acPanel">
+                              <div class="acPanelHead">
+                                <div>
+                                  <div class="acPanelTitle">Feed de detecciones</div>
+                                  <div class="acPanelSub">Últimas alertas del escudo en tiempo real</div>
+                                </div>
+                                <button id="acRefresh" class="acRefreshBtn" type="button" title="Actualizar">↻</button>
+                              </div>
+                              <div id="acFeed" class="acFeed">
+                                <div class="acEmpty">
+                                  <div class="acEmptyIcon" aria-hidden="true">⬡</div>
+                                  <div class="acEmptyTitle">Sin detecciones recientes</div>
+                                  <div class="acEmptySub">El escudo Zyra está vigilando el servidor.</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div id="actab-detections" class="acTab hidden">
+                            <div class="acLegend">
+                              <span class="acBadge real">Funcional</span> detección fiable ·
+                              <span class="acBadge heur">Heurístico</span> indicios ·
+                              <span class="acBadge prep">Preparado</span> requiere ajuste
+                            </div>
+                            <div class="acDetToolbar">
+                              <button type="button" class="acBulkBtn" id="acEnableAll" title="Activar todas">✓ Activar todas</button>
+                              <button type="button" class="acBulkBtn" id="acDisableAll" title="Desactivar todas">✕ Desactivar todas</button>
+                              <span class="acBulkSep">|</span>
+                              <button type="button" class="acBulkBtn acBulkLog" data-bulkaction="log">Todas → Log</button>
+                              <button type="button" class="acBulkBtn acBulkAlert" data-bulkaction="alert">Todas → Aviso</button>
+                              <button type="button" class="acBulkBtn acBulkKick" data-bulkaction="kick">Todas → Kick</button>
+                              <button type="button" class="acBulkBtn acBulkBan" data-bulkaction="ban">Todas → Ban</button>
+                            </div>
+                            <div id="acDetections"></div>
+                          </div>
+
+                          <div id="actab-spawns" class="acTab hidden">
+                            <div id="acSpawns"></div>
+                          </div>
+
+                          <div id="actab-weapons" class="acTab hidden">
+                            <div id="acWeapons"></div>
+                          </div>
+
+                          <div id="actab-logging" class="acTab hidden">
+                            <div id="acLogging"></div>
+                          </div>
+
+                          <div id="actab-general" class="acTab hidden">
+                            <div id="acGeneral"></div>
+                          </div>
+
+                          <div id="actab-thresholds" class="acTab hidden">
+                            <div id="acThresholds" class="acThreshGrid"></div>
+                          </div>
+
+                          <div id="actab-actions" class="acTab hidden">
+                            <div class="acLegend">Misma configuración que en Detecciones: elige por fila qué hacer al saltar cada check (Log / Aviso / Kick / Ban).</div>
+                            <div id="acActions" class="acActionsGrid"></div>
+                          </div>
+
+                          <div id="actab-events" class="acTab hidden">
+                            <div id="acEventsLists"></div>
+                          </div>
+                        </div>
+                      </section>
+
+                      <section id="view-settings" class="view hidden">
+                        <div class="settingsView settingsViewPro">
+                          <div class="settingsHeader">
+                            <div class="settingsHeaderIcon">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.07.07a2.2 2.2 0 0 1-1.56 3.76 2.2 2.2 0 0 1-1.55-.64l-.07-.07a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.09 1.65V22a2.2 2.2 0 0 1-4.4 0v-.1A1.8 1.8 0 0 0 7.12 20a1.8 1.8 0 0 0-1.98.36l-.07.07a2.2 2.2 0 0 1-3.11 0 2.2 2.2 0 0 1 0-3.11l.07-.07A1.8 1.8 0 0 0 2.4 15a1.8 1.8 0 0 0-1.65-1.09H.65a2.2 2.2 0 0 1 0-4.4h.1A1.8 1.8 0 0 0 2.4 7.12a1.8 1.8 0 0 0-.36-1.98l-.07-.07a2.2 2.2 0 0 1 3.11-3.11l.07.07A1.8 1.8 0 0 0 7.12 2.4 1.8 1.8 0 0 0 8.21.75V.65a2.2 2.2 0 0 1 4.4 0v.1A1.8 1.8 0 0 0 13.7 2.4a1.8 1.8 0 0 0 1.98-.36l.07-.07a2.2 2.2 0 0 1 3.11 3.11l-.07.07A1.8 1.8 0 0 0 19.4 7.12a1.8 1.8 0 0 0 1.65 1.09h.1a2.2 2.2 0 0 1 0 4.4h-.1A1.8 1.8 0 0 0 19.4 15Z"/></svg>
+                            </div>
+                            <div class="settingsHeaderText">
+                              <div class="settingsHeaderTitle">Ajustes</div><div class="settingsHeaderSub">Perfil, rango, atajos y configuración de interfaz</div>
+                            </div>
+                          </div>
+
+                                                                              <div class="settingsTopGrid">
+                                                        <!-- Card 1: Perfil -->
+                            <div class="settingsCard profileCard">
+                              <div class="settingsCardTitle"><span>👤</span> PERFIL</div>
+
+                              <div class="settingsProfileRow">
+                                <div id="settingsAvatar" class="settingsAvatar">S</div>
+                                <div class="settingsProfileMeta">
+                                  <div id="settingsProfileName" class="settingsProfileName">SoggyRabbit1099</div>
+                                  <div class="settingsProfileBadge">OWNER</div>
+                                </div>
+                              </div>
+
+                              <button id="settingsChangePassword" class="settingsPrimaryBtn" type="button">CAMBIAR CONTRASEÑA</button>
+                            </div>
+
+                            <!-- Card 2: Estadísticas -->
+                            <div class="settingsCard statsCard">
+                              <div class="settingsCardTitle"><span>📊</span> ESTADÍSTICAS</div>
+
+                              <div class="settingsStatsList">
+                                <div class="statMiniBox">
+                                  <div class="statMiniLabel"><span>🕒</span> TIEMPO EN SERVIDOR</div>
+                                  <div id="settingsAdminTime" class="statMiniValue">66 h 10 min</div>
+                                </div>
+                                <div class="statMiniBox">
+                                  <div class="statMiniLabel"><span>🛡️</span> RANGO ADMINISTRATIVO</div>
+                                  <div id="settingsAdminRank" class="statMiniValue rankBadge">OWNER</div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Card 3: Comandos Útiles -->
+                            <div class="settingsCard commandsCard">
+                              <div class="settingsCardTitle"><span>⌘</span> COMANDOS ÚTILES</div>
+
+                              <div class="settingsCommandsList">
+                                <div class="commandPillItem">
+                                  <span class="commandCode">/adminpanel</span>
+                                  <div class="commandDesc">Panel administrativo</div>
+                                </div>
+                                <div class="commandPillItem">
+                                  <span class="commandCode">/kickactions</span>
+                                  <div class="commandDesc">Menú rápido (Noclip, TPM)</div>
+                                </div>
+                                <div class="commandPillItem">
+                                  <span class="commandCode">/coords</span>
+                                  <div class="commandDesc">Ver coordenadas actuales</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="settingsCard colorsCard">
+                            <div class="colorPaletteHeader" id="colorPaletteHeader" style="cursor: pointer;" title="Minimizar / Expandir paleta">
+                              <div class="colorPaletteTitle">PALETA DE COLORES (COLOR DE INTERFAZ)</div>
+                              <div class="colorPalettePreviewPill" id="colorPalettePreviewPill" title="Minimizar / Expandir paleta">
+                                <span id="colorPreviewCircle" class="colorPreviewCircle"></span>
+                                <span id="colorPreviewHex" class="colorPreviewHex">#FFFFFF</span>
+                                <span id="colorPreviewArrow" class="colorPreviewArrow">▲</span>
+                              </div>
+                            </div>
+
+                            <div class="colorPaletteBox">
+                              <div id="colorMatrixGrid" class="colorMatrixGrid">
+                                <!-- Generated dynamically by app.js -->
+                              </div>
+
+                              <div class="colorPaletteFooter">
+                                <div class="hexLabelRow">
+                                  <span>CÓDIGO HEX:</span>
+                                </div>
+                                <div class="hexInputWrap">
+                                  <input id="colorHexInput" class="colorHexInput" type="text" value="#FFFFFF" maxlength="7" spellcheck="false" placeholder="#FFFFFF" />
+                                  <button id="themeResetBw" class="themeResetBtn" type="button">VOLVER A B/N</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="settingsCard prefsCard">
+                            <div class="settingsCardTitle"><span>☰</span> Preferencias de UI</div>
+                            <div class="settingsMuted">Opciones visuales y de usabilidad del panel.</div>
+                            <div class="prefsList">
+                              <button class="prefSwitch" type="button" data-switch="compactUi" aria-pressed="false">
+                                <span class="prefSwitchText"><b>Modo compacto</b><small>Reduce paddings y altura de filas</small></span>
+                                <span class="slider"></span>
+                              </button>
+                              <button class="prefSwitch" type="button" data-switch="showSideLabels" aria-pressed="false">
+                                <span class="prefSwitchText"><b>Etiquetas del menú</b><small>Muestra nombres junto a iconos laterales</small></span>
+                                <span class="slider"></span>
+                              </button>
+                              <button class="prefSwitch isOn" type="button" data-switch="uiSounds" aria-pressed="true">
+                                <span class="prefSwitchText"><b>Sonidos UI</b><small>Feedback al abrir paneles / avisos</small></span>
+                                <span class="slider"></span>
+                              </button>
+                              <button class="prefSwitch" type="button" data-switch="reduceMotion" aria-pressed="false">
+                                <span class="prefSwitchText"><b>Menos animación</b><small>Desactiva fades y micro-movimientos</small></span>
+                                <span class="slider"></span>
+                              </button>
+                              <button class="prefSwitch" type="button" data-switch="highContrast" aria-pressed="false">
+                                <span class="prefSwitchText"><b>Alto contraste</b><small>Bordes más fuertes y tipografía más clara</small></span>
+                                <span class="slider"></span>
+                              </button>
+                              <button class="prefSwitch isOn" type="button" data-switch="names" aria-pressed="true">
+                                <span class="prefSwitchText"><b>Nombres en tags</b><small>Mostrar nombres sobre jugadores (tags)</small></span>
+                                <span class="slider"></span>
+                              </button>
+                            </div>
+                          </div>
+
+                          <button id="settingsSaveBtn" class="settingsSaveBtn" type="button">✓ Guardar configuración</button>
+                        </div>
+                      </section>
+
+
+                      <!-- Player detail page (opened from Players gear button) -->
+                      <section id="view-playerdetail" class="view hidden" aria-label="Player detail">
+                        <div class="playerDetailGrid">
+                          <div class="playerDetailLeft">
+                            <div class="playerProfileHead">
+                              <button id="playerBack" class="iconBtn" type="button" title="Back" aria-label="Back">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M15 18l-6-6 6-6"/>
+                                </svg>
+                              </button>
+                              <div class="playerAvatar" aria-hidden="true"></div>
+                            </div>
+
+                            <div class="playerIdRow">
+                              <div class="playerBigName" id="pdName">-</div>
+                              <div class="badge" id="pdId">#-</div>
+                            </div>
+
+                            <div class="playerInfoList">
+                              <div class="pInfo">
+                                <div class="pInfoIcon" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                </div>
+                                <div>
+                                  <div class="pInfoKey">FIRST NAME</div>
+                                  <div class="pInfoVal" id="pdFirst">-</div>
+                                </div>
+                              </div>
+                              <div class="pInfo">
+                                <div class="pInfoIcon" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="11" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="14" y2="16"/></svg>
+                                </div>
+                                <div>
+                                  <div class="pInfoKey">LAST NAME</div>
+                                  <div class="pInfoVal" id="pdLast">-</div>
+                                </div>
+                              </div>
+                              <div class="pInfo">
+                                <div class="pInfoIcon" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                                </div>
+                                <div>
+                                  <div class="pInfoKey">CURRENT JOB</div>
+                                  <div class="pInfoVal" id="pdJob">-</div>
+                                </div>
+                              </div>
+                              <div class="pInfo">
+                                <div class="pInfoIcon" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                </div>
+                                <div>
+                                  <div class="pInfoKey">JOB RANK</div>
+                                  <div class="pInfoVal" id="pdJobRank">-</div>
+                                </div>
+                              </div>
+                              <div class="pInfo">
+                                <div class="pInfoIcon" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="6" x2="9.01" y2="6"/><line x1="15" y1="6" x2="15.01" y2="6"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/><line x1="9" y1="14" x2="9.01" y2="14"/><line x1="15" y1="14" x2="15.01" y2="14"/><line x1="9" y1="18" x2="9.01" y2="18"/><line x1="15" y1="18" x2="15.01" y2="18"/></svg>
+                                </div>
+                                <div>
+                                  <div class="pInfoKey">ORGANIZATION</div>
+                                  <div class="pInfoVal" id="pdOrg">-</div>
+                                </div>
+                              </div>
+                              <div class="pInfo">
+                                <div class="pInfoIcon" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                                </div>
+                                <div>
+                                  <div class="pInfoKey">MONEY</div>
+                                  <div class="pInfoVal" id="pdCash">$ 0</div>
+                                </div>
+                              </div>
+                              <div class="pInfo">
+                                <div class="pInfoIcon" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7 12 2"/></svg>
+                                </div>
+                                <div>
+                                  <div class="pInfoKey">BANK BALANCE</div>
+                                  <div class="pInfoVal" id="pdBank">$ 0</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="playerDetailRight">
+                            <div class="sectionTitle">Functions</div>
+                            <div class="funcGrid">
+                              <button class="funcBtn" data-fn="spectate">
+                                <svg class="funcIcon eye-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                  <path class="eye-pupil" d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                  <path class="eye-shape" d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+                                </svg>
+                                <span>SPECTATE PLAYER</span>
+                              </button>
+                              <button class="funcBtn" data-fn="capture">
+                                <svg class="funcIcon camera-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="camera-body" d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+                                  <circle class="camera-lens" cx="12" cy="13" r="3" />
+                                </svg>
+                                <span>TAKE CAPTURE</span>
+                              </button>
+                              <button class="funcBtn" data-fn="skin"><span class="funcIcon">👕</span><span>CHANGE SKIN</span></button>
+                              <button class="funcBtn" data-fn="job">
+                                <svg class="funcIcon user-check-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="user-check-tick" d="m16 11 2 2 4-4" />
+                                  <path class="user-body" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                  <circle class="user-head" cx="9" cy="7" r="4" />
+                                </svg>
+                                <span>ASSIGN JOB</span>
+                              </button>
+                              <button class="funcBtn" data-fn="bring">
+                                <svg class="funcIcon airplane-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="airplane" d="M13.617 1.53c.926-.747 1.964-.793 3.097-.777.587.009.88.013 1.115.104.373.145.67.442.815.815.09.235.095.528.104 1.115.016 1.133-.03 2.17-.778 3.097-.63.78-1.714 1.188-2.235 2.05-.398.656-.213 1.337-.042 2.038l1.28 5.245c.255 1.046.06 1.715-.67 2.446-.39.39-.713.37-1.028-.133l-3.862-6.154-1.845 1.466c-.67.532-1.003.798-1.18 1.172-.41.876-.15 2.192-.136 3.142.008.525-.446 1.56-1.088 1.594-.396.022-.531-.452-.66-.743l-1.232-2.802c-.294-.67-.306-.682-.976-.976l-2.802-1.233c-.29-.128-.765-.263-.743-.66.035-.641 1.07-1.095 1.594-1.087.95.013 2.266.274 3.142-.137.374-.176.64-.51 1.172-1.18l1.466-1.844L1.97 4.226c-.503-.316-.522-.64-.133-1.028.73-.73 1.4-.925 2.446-.67l5.245 1.28c.7.17 1.382.356 2.039-.042.86-.52 1.269-1.604 2.049-2.235" />
+                                  <path class="wind1" d="m.5 3.5 3-3" style="opacity: 0; transform: translate(10px, -6px); transition: opacity 0.3s ease-out, transform 0.3s ease-out;" />
+                                  <path class="wind2" d="m.5 3.5 3-3" style="opacity: 0; transform: translate(26px, 8px); transition: opacity 0.3s ease-out, transform 0.3s ease-out;" />
+                                </svg>
+                                <span>BRING HERE</span>
+                              </button>
+                              <button class="funcBtn" data-fn="items">
+                                <svg class="funcIcon box-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="box-body" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                                  <path class="box-top" d="m3.3 7 8.7 5 8.7-5" />
+                                  <path class="box-line" d="M12 22V12" />
+                                </svg>
+                                <span>GIVE ITEMS</span>
+                              </button>
+                              <button class="funcBtn" data-fn="gang">
+                                <svg class="funcIcon users-group-lu-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="user-body-primary" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                  <path class="user-head-secondary" d="M16 3.128a4 4 0 0 1 0 7.744" />
+                                  <path class="user-body-secondary" d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                                  <circle class="user-head-primary" cx="9" cy="7" r="4" />
+                                </svg>
+                                <span>ASSIGN GANG</span>
+                              </button>
+                              <button class="funcBtn" data-fn="tp">
+                                <svg class="funcIcon airplane-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="airplane" d="M13.617 1.53c.926-.747 1.964-.793 3.097-.777.587.009.88.013 1.115.104.373.145.67.442.815.815.09.235.095.528.104 1.115.016 1.133-.03 2.17-.778 3.097-.63.78-1.714 1.188-2.235 2.05-.398.656-.213 1.337-.042 2.038l1.28 5.245c.255 1.046.06 1.715-.67 2.446-.39.39-.713.37-1.028-.133l-3.862-6.154-1.845 1.466c-.67.532-1.003.798-1.18 1.172-.41.876-.15 2.192-.136 3.142.008.525-.446 1.56-1.088 1.594-.396.022-.531-.452-.66-.743l-1.232-2.802c-.294-.67-.306-.682-.976-.976l-2.802-1.233c-.29-.128-.765-.263-.743-.66.035-.641 1.07-1.095 1.594-1.087.95.013 2.266.274 3.142-.137.374-.176.64-.51 1.172-1.18l1.466-1.844L1.97 4.226c-.503-.316-.522-.64-.133-1.028.73-.73 1.4-.925 2.446-.67l5.245 1.28c.7.17 1.382.356 2.039-.042.86-.52 1.269-1.604 2.049-2.235" />
+                                  <path class="wind1" d="m.5 3.5 3-3" style="opacity: 0; transform: translate(10px, -6px); transition: opacity 0.3s ease-out, transform 0.3s ease-out;" />
+                                  <path class="wind2" d="m.5 3.5 3-3" style="opacity: 0; transform: translate(26px, 8px); transition: opacity 0.3s ease-out, transform 0.3s ease-out;" />
+                                </svg>
+                                <span>TELEPORT TO PLAYER</span>
+                              </button>
+                              <button class="funcBtn" data-fn="revive">
+                                <svg class="funcIcon hand-heart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <g class="hand">
+                                    <path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" />
+                                    <path d="m2 15 6 6" />
+                                    <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" />
+                                  </g>
+                                  <path class="heart" d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" />
+                                </svg>
+                                <span>REVIVE</span>
+                              </button>
+
+                              <button class="funcBtn" data-fn="money">
+                                <svg class="funcIcon currency-euro-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                  <g class="eur-symbol">
+                                    <path class="eur-curve" d="M17.2 7a6 7 0 1 0 0 10" />
+                                    <path class="eur-line" d="M13 10h-8" />
+                                    <path class="eur-line" d="M5 14h8" />
+                                  </g>
+                                </svg>
+                                <span>MANAGE MONEY</span>
+                              </button>
+                              <button class="funcBtn" data-fn="freeze">
+                                <svg class="funcIcon plug-connected-x-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                  <path d="M20 16l-4 4" />
+                                  <path d="M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5z" class="plug-lower-part" />
+                                  <path d="M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5z" class="plug-upper-part" />
+                                  <path d="M3 21l2.5 -2.5" class="plug-lower-part" />
+                                  <path d="M18.5 5.5l2.5 -2.5" class="plug-upper-part" />
+                                  <path d="M10 11l-2 2" class="plug-lower-part plug-lower-leg" />
+                                  <path d="M13 14l-2 2" class="plug-lower-part plug-lower-leg" />
+                                  <path d="M16 16l4 4" />
+                                </svg>
+                                <span>FREEZE</span>
+                              </button>
+                              <button class="funcBtn" data-fn="kill">
+                                <svg class="funcIcon skull-emoji-svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.25" stroke-miterlimit="10" stroke-linecap="square" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="skull-tooth-left skull-tooth" d="M14 27V30" />
+                                  <path class="skull-tooth-right skull-tooth" d="M18 27V30" />
+                                  <path class="skull-head" d="M16 2C9.09644 2 3.5 7.59644 3.5 14.5C3.5 18.8099 5.68123 22.6104 9 24.8577L9.32436 28.1936C9.424 29.2183 10.2854 30 11.315 30H20.685C21.7146 30 22.576 29.2183 22.6756 28.1936L23 24.8577C26.3188 22.6104 28.5 18.8099 28.5 14.5C28.5 7.59644 22.9036 2 16 2Z" />
+                                  <path class="skull-eye-right" d="M24 16C24 17.6569 22.6569 19 21 19C19.3431 19 18 17.6569 18 16C18 15.25 20.2198 13 21 13C22.6569 13 24 14.3431 24 16Z" />
+                                  <path class="skull-eye-left" d="M8 16C8 17.6569 9.34315 19 11 19C12.6569 19 14 17.6569 14 16C14 15.25 11.7802 13 11 13C9.34315 13 8 14.3431 8 16Z" />
+                                </svg>
+                                <span>KILL</span>
+                              </button>
+                              <button class="funcBtn" data-fn="clearinv">
+                                <svg class="funcIcon trash-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                  <path d="M4 7l16 0" class="trash-lid-lower" />
+                                  <path d="M10 11l0 6" />
+                                  <path d="M14 11l0 6" />
+                                  <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                  <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" class="trash-lid-upper" />
+                                </svg>
+                                <span>CLEAR INVENTORY</span>
+                              </button>
+
+                              <button class="funcBtn" data-fn="ck">
+                                <svg class="funcIcon user-round-x-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="user-body" d="M2 21a8 8 0 0 1 11.873-7" />
+                                  <circle class="user-head" cx="10" cy="8" r="5" />
+                                  <g class="user-cross">
+                                    <path d="m17 17 5 5" />
+                                    <path d="m22 17-5 5" />
+                                  </g>
+                                </svg>
+                                <span>CK PLAYER</span>
+                              </button>
+                              <button class="funcBtn" data-fn="spawnveh">
+                                <svg class="funcIcon car-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="car-chassis" d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+                                  <circle class="car-wheel-rear" cx="7" cy="17" r="2" />
+                                  <path class="car-line" d="M9 17h6" />
+                                  <circle class="car-wheel-front" cx="17" cy="17" r="2" />
+                                </svg>
+                                <span>SPAWN VEHICLE</span>
+                              </button>
+                              <button class="funcBtn danger" data-fn="ban">
+                                <svg class="funcIcon user-x-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="user-body" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                  <circle class="user-head" cx="9" cy="7" r="4" />
+                                  <g class="user-cross">
+                                    <line x1="17" x2="22" y1="8" y2="13" />
+                                    <line x1="22" x2="17" y1="8" y2="13" />
+                                  </g>
+                                </svg>
+                                <span>BAN FROM SERVER</span>
+                              </button>
+                              <button class="funcBtn danger" data-fn="kick">
+                                <svg class="funcIcon user-minus-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow: visible; width: 18px; height: 18px; vertical-align: middle;">
+                                  <path class="user-body" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                  <circle class="user-head" cx="9" cy="7" r="4" />
+                                  <line class="user-minus" x1="22" x2="16" y1="11" y2="11" />
+                                </svg>
+                                <span>KICK FROM SERVER</span>
+                              </button>
+                            </div>
+
+                            <div class="twoColsPanels">
+                              <div class="panelBox">
+                                <div class="panelBoxTitle">Properties</div>
+                                <div class="tableMini">
+                                  <div class="tableMiniHead">
+                                    <div>APPARTMENTS</div>
+                                    <div>HOUSE NUMBER</div>
+                                  </div>
+                                  <div class="tableMiniBody" id="pdPropsEmpty">
+                                    <div class="tableEmpty">This player has no properties</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="panelBox">
+                                <div class="panelBoxHead">
+                                  <div class="panelBoxTitle">Vehicles</div>
+                                  <button id="btnAddVehicle" class="miniBtn addVehBtn" type="button">+ Añadir vehículo</button>
+                                </div>
+                                <div class="tableMini">
+                                  <div class="tableMiniHead">
+                                    <div>VEHICLE NAME</div>
+                                    <div>PLATE NUMBER</div>
+                                    <div>PARKING</div>
+                                    <div></div>
+                                  </div>
+                                  <div class="tableMiniBody" id="pdVehicles"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </section>
+
+
+                      <section id="homeActions" class="section">
+                        <div class="sectionTitle">Actions</div>
+                        <div class="actions">
+                          <button id="btnAnnouncements" class="actionBtn" type="button">Announcements</button>
+                          <button id="btnNoclip" class="actionBtn" type="button">Noclip</button>
+                          <button id="btnTags" class="actionBtn" type="button">Tags</button>
+                          <button id="btnDeleteVehicle" class="actionBtn" type="button">Delete vehicle</button>
+                          <button id="btnFixVehicle" class="actionBtn" type="button">Fix vehicle</button>
+                        </div>
+                      </section>
+
+                      <section id="homeStaff" class="section twoCols">
+                        <div class="panelBox">
+                          <div class="panelBoxHead">
+                            <div>
+                              <div class="panelBoxTitle">Staff time per day</div>
+                              <div class="panelBoxSub">Sum of time all staff spent administering each day.</div>
+                            </div>
+                            <div class="panelBoxStats">
+                              <div class="miniStat"><span class="miniVal" id="staffOnlineCount">0</span><span class="miniLbl">Admins online</span></div>
+                              <div class="miniStat"><span class="miniVal" id="staffAvg">0 min</span><span class="miniLbl">Average</span></div>
+                            </div>
+                          </div>
+
+                          <div class="chartWrap" aria-label="Staff time per day chart">
+                            <div class="yLabels" aria-hidden="true">
+                              <div>3</div>
+                              <div>2</div>
+                              <div>1</div>
+                              <div>0</div>
+                            </div>
+                            <svg id="staffChart" class="chartSvg chartSvgNew" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+                              <defs>
+                                <linearGradient id="staffAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                                  <stop offset="0%" stop-color="var(--zyra-gold)" stop-opacity="0.34"/>
+                                  <stop offset="100%" stop-color="var(--accent-theme)" stop-opacity="0.03"/>
+                                </linearGradient>
+                                <linearGradient id="staffBarGradient" x1="0" y1="0" x2="0" y2="1">
+                                  <stop offset="0%" stop-color="var(--zyra-gold)" stop-opacity="0.36"/>
+                                  <stop offset="100%" stop-color="var(--accent-theme)" stop-opacity="0.06"/>
+                                </linearGradient>
+                              </defs>
+                              <g id="staffChartGrid" class="chartGrid"></g>
+                              <g id="staffChartBars" class="chartBars"></g>
+                              <path id="staffChartArea" d="" class="chartArea"></path>
+                              <path id="staffChartLine" d="" class="chartLine"></path>
+                              <g id="staffChartDots" class="chartDots"></g>
+                            </svg>
+                            <div id="staffChartTooltip" class="chartTooltip hidden"></div>
+                          </div>
+
+                          <div class="xLabels" id="staffChartX" aria-hidden="true"></div>
+                        </div>
+
+                        <div class="panelBox">
+                          <div class="panelBoxTitle">Staff list</div>
+                          <div id="staffList" class="staffList"></div>
+                        </div>
+                      </section>
+
+                      <!-- Staff mini modal (opens when clicking a staff card) -->
+                      <div id="staffModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Admin information">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                  <circle cx="9" cy="7" r="4"/>
+                                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Admin information</div>
+                                <div class="modalSub">Administrator detail</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="infoGrid">
+                              <div class="infoRow"><span class="infoKey">Name</span><span class="infoVal" id="mName">-</span></div>
+                              <div class="infoRow"><span class="infoKey">ID</span><span class="infoVal" id="mId">-</span></div>
+                              <div class="infoRow"><span class="infoKey">Time connected</span><span class="infoVal" id="mConnected">-</span></div>
+                            </div>
+
+                            <div class="modalChart">
+                              <div class="modalChartHead">
+                                <div class="modalChartTitle">Time per day</div>
+                                <div class="modalChartLegend">Usage (avg admins/day)</div>
+                              </div>
+
+                              <div class="chartWrap modalChartWrap" aria-label="Admin time per day chart">
+                                <div class="yLabels" aria-hidden="true">
+                                  <div>3</div>
+                                  <div>2</div>
+                                  <div>1</div>
+                                  <div>0</div>
+                                </div>
+                                <svg id="staffModalChart" class="chartSvg chartSvgNew" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+                                  <defs>
+                                    <linearGradient id="staffModalAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                                      <stop offset="0%" stop-color="var(--zyra-gold)" stop-opacity="0.34"/>
+                                      <stop offset="100%" stop-color="var(--accent-theme)" stop-opacity="0.03"/>
+                                    </linearGradient>
+                                    <linearGradient id="staffModalBarGradient" x1="0" y1="0" x2="0" y2="1">
+                                      <stop offset="0%" stop-color="var(--zyra-gold)" stop-opacity="0.36"/>
+                                      <stop offset="100%" stop-color="var(--accent-theme)" stop-opacity="0.06"/>
+                                    </linearGradient>
+                                  </defs>
+                                  <g id="staffModalChartGrid" class="chartGrid"></g>
+                                  <g id="staffModalChartBars" class="chartBars"></g>
+                                  <path id="staffModalChartArea" d="" class="chartArea"></path>
+                                  <path id="staffModalChartLine" d="" class="chartLine"></path>
+                                  <g id="staffModalChartDots" class="chartDots"></g>
+                                </svg>
+                                <div id="staffModalChartTooltip" class="chartTooltip hidden"></div>
+                              </div>
+                              <div class="xLabels" id="staffModalChartX" aria-hidden="true"></div>
+                            </div>
+
+                            <div class="credGrid">
+                              <div class="credRow">
+                                <span class="infoKey">Assigned username</span>
+                                <div class="credRight">
+                                  <input id="mUsername" class="credInput" type="text" autocomplete="off" />
+                                  <button id="mEditUser" class="iconBtn" type="button" title="Edit" aria-label="Edit username">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                  </button>
+                                </div>
+                              </div>
+                              <div class="credRow">
+                                <span class="infoKey">Password</span>
+                                <div class="credRight">
+                                  <input id="mPassword" class="credInput" type="text" autocomplete="off" />
+                                  <button id="mEditPass" class="iconBtn" type="button" title="Edit" aria-label="Edit password">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="mSave" class="btnPrimary btnWide" type="button">SAVE CHANGES</button>
+                            <button id="mClose" class="btnGhost btnWide" type="button">✕ CLOSE</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      
+                      <!-- Kick mini modal (opens when clicking "Kick from server") -->
+                      <div id="kickModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Kick from server">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <circle cx="12" cy="12" r="10"/>
+                                  <path d="M8.5 15.5 15.5 8.5"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Kick from server</div>
+                                <div class="modalSub">Expulsa al jugador del servidor.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldMini">
+                              <span>Razón del kick</span>
+                              <textarea id="kickReason" placeholder="Escribe la razón del kick..." maxlength="240"></textarea>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="kickCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="kickConfirm" class="btnDangerOutline btnWide" type="button">CONFIRMAR KICK</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- Spawn vehicle mini modal -->
+                      <div id="spawnVehModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Spawn vehicle">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M3 13l1-3 2-5h12l2 5 1 3"/>
+                                  <path d="M5 13h14l-1 6H6l-1-6Z"/>
+                                  <path d="M7.5 19v2M16.5 19v2"/>
+                                  <circle cx="8" cy="13" r="1"/>
+                                  <circle cx="16" cy="13" r="1"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Spawn vehicle</div>
+                                <div class="modalSub">Spawnea un vehículo por modelo y te sube automáticamente.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldMini">
+                              <span>Modelo del coche</span>
+                              <input id="spawnVehModel" type="text" placeholder="Ej: adder" maxlength="60" />
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="spawnVehCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="spawnVehConfirm" class="btnPrimary btnWide" type="button">SPAWNEAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      
+                      <!-- Assign job mini modal -->
+                      <div id="assignJobModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Assign job">
+                        <div class="modalCard assignJobCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M20 7h-4V5a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Assign job</div>
+                                <div class="modalSub">Asigna un trabajo y rango al jugador</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldGroup">
+                              <div class="fieldLabel">Trabajo</div>
+                              <select id="assignJobSelect" class="modalSelect"></select>
+                            </div>
+
+                            <div class="fieldGroup">
+                              <div class="fieldLabel">Rango</div>
+                              <select id="assignGradeSelect" class="modalSelect"></select>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="assignJobCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="assignJobApply" class="btnPrimary btnWide" type="button">APLICAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- Manage money mini modal -->
+                      <div id="manageMoneyModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Manage money">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M12 1v22"/>
+                                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Manage money</div>
+                                <div class="modalSub">Añade dinero al jugador (Banco o Efectivo)</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldMini">
+                              <span>Cantidad</span>
+                              <input id="manageMoneyAmount" type="number" min="1" step="1" placeholder="Ej: 1000" />
+                            </div>
+
+                            <div class="fieldGroup" style="margin-top: 12px;">
+                              <div class="fieldLabel">Tipo</div>
+                              <select id="manageMoneyType" class="modalSelect">
+                                <option value="bank" selected>Banco</option>
+                                <option value="cash">Efectivo</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="manageMoneyCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="manageMoneyConfirm" class="btnPrimary btnWide" type="button">CONFIRMAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+
+                      <!-- CK Player mini modal -->
+                      <div id="ckModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="CK Player">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M12 2l9 4.9v6.2c0 5-3.8 9.8-9 10.9C6.8 22.9 3 18.1 3 13.1V6.9L12 2z"/>
+                                  <path d="M9 9l6 6M15 9l-6 6"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">CK Player</div>
+                                <div class="modalSub">Selecciona el personaje que quieres borrar</div>
+                              </div>
+                            </div>
+                            <button id="ckClose" class="modalClose" type="button" aria-label="Cerrar">✕</button>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="formRow">
+                              <div class="label">Personajes</div>
+                              <div id="ckCharsList" class="ckList">
+                                <div class="muted">Cargando personajes...</div>
+                              </div>
+                            </div>
+
+                            <div class="warnBox">
+                              <div class="warnTitle">⚠️ Aviso</div>
+                              <div class="warnText">Esta acción borrará el personaje seleccionado de la base de datos. No se puede deshacer.</div>
+                            </div>
+                          </div>
+
+                          <div class="modalActions">
+                            <button id="ckCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="ckConfirm" class="btnDangerOutline btnWide" type="button" disabled>BORRAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- Delete vehicle mini modal (opens when clicking the X on a vehicle) -->
+                      <div id="vehDelModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Delete vehicle">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M3 6h18"/>
+                                  <path d="M8 6V4h8v2"/>
+                                  <path d="M6 6l1 16h10l1-16"/>
+                                  <path d="M10 11v6M14 11v6"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Borrar vehículo</div>
+                                <div class="modalSub">Confirma la eliminación del vehículo del usuario</div>
+                              </div>
+                            </div>
+                            <button id="vehDelClose" class="modalClose" type="button" aria-label="Close">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 6 6 18"/><path d="M6 6l12 12"/>
+                              </svg>
+                            </button>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="modalHint">¿Estas seguro de borrarle el coche <b id="vehDelName">vehículo</b> (<span id="vehDelPlate">PLATE</span>) al usuario?</div>
+                            <div class="modalWarn">
+                              <div class="warnIcon">⚠️</div>
+                              <div>
+                                <div class="warnTitle">Aviso</div>
+                                <div class="warnText">Esta acción eliminará el vehículo de su propiedad. No se puede deshacer.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalActions">
+                            <button id="vehDelCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="vehDelConfirm" class="btnDangerOutline btnWide" type="button">CONFIRMAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+<!-- Give items mini modal -->
+                      <div id="giveItemsModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Give items">
+                        <div class="modalCard giveItemsCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                  <path d="M3.3 7l8.7 5 8.7-5"/>
+                                  <path d="M12 22V12"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Give items</div>
+                                <div class="modalSub">Selecciona ítems para dárselos al jugador</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="giveSearch">
+                              <svg class="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="M21 21l-4.3-4.3"></path>
+                              </svg>
+                              <input id="giveItemsSearch" type="text" placeholder="Buscar..." />
+                            </div>
+
+                            <div class="giveItemsGrid">
+                              <div class="giveItemsListWrap">
+                                <div class="giveItemsHeader">
+                                  <div>ITEM</div>
+                                  <div>LABEL</div>
+                                </div>
+                                <div id="giveItemsList" class="giveItemsList" aria-label="Items list"></div>
+                                <div id="giveItemsEmpty" class="tableEmpty hidden">No hay ítems.</div>
+                              </div>
+
+                              <div class="giveSelectedWrap">
+                                <div class="giveSelectedTitle">Ítems seleccionados</div>
+                                <div id="giveSelectedList" class="giveSelectedList"></div>
+                                <div id="giveSelectedEmpty" class="tableEmpty">No has seleccionado nada.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="giveItemsCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="giveItemsConfirm" class="btnPrimary btnWide" type="button">DAR ÍTEMS</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- Give vehicles modal -->
+                      <div id="giveVehiclesModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Give vehicles">
+                        <div class="modalCard giveItemsCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M3 13l2-5h14l2 5"/>
+                                  <path d="M5 13v6a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-6"/>
+                                  <circle cx="7.5" cy="15.5" r="1"/>
+                                  <circle cx="16.5" cy="15.5" r="1"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Add vehicle</div>
+                                <div class="modalSub">Selecciona coches para dárselos al jugador</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="giveSearch">
+                              <svg class="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="M21 21l-4.3-4.3"></path>
+                              </svg>
+                              <input id="giveVehiclesSearch" type="text" placeholder="Buscar coche..." />
+                            </div>
+
+                            <div class="giveItemsGrid">
+                              <div class="giveItemsListWrap">
+                                <div class="giveItemsHeader">
+                                  <div>MODEL</div>
+                                  <div>LABEL</div>
+                                </div>
+                                <div id="giveVehiclesList" class="giveItemsList" aria-label="Vehicles list"></div>
+                                <div id="giveVehiclesEmpty" class="tableEmpty hidden">No hay vehículos.</div>
+                              </div>
+
+                              <div class="giveSelectedWrap">
+                                <div class="giveSelectedTitle">Vehículos seleccionados</div>
+                                <div id="giveVehiclesSelectedList" class="giveSelectedList"></div>
+                                <div id="giveVehiclesSelectedEmpty" class="tableEmpty">No has seleccionado nada.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="giveVehiclesCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="giveVehiclesConfirm" class="btnPrimary btnWide" type="button">DAR COCHE</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- Clear inventory mini modal -->
+                      <div id="clearInvModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Clear inventory">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M3 6h18"/>
+                                  <path d="M8 6V4h8v2"/>
+                                  <path d="M6 6l1 16h10l1-16"/>
+                                  <path d="M10 11v6"/>
+                                  <path d="M14 11v6"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Clear inventory</div>
+                                <div class="modalSub">Borra todos los ítems del jugador seleccionado.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldMini">
+                              <span>Confirmación</span>
+                              <div class="miniConfirmText">¿Estás seguro de borrarle todo el inventario al usuario?</div>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="clearInvCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="clearInvConfirm" class="btnDangerOutline btnWide" type="button">CONFIRMAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- Kill player mini modal -->
+                      <div id="killModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Kill player">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M9 3h6"/>
+                                  <path d="M10 3v2"/>
+                                  <path d="M14 3v2"/>
+                                  <path d="M7 9c0-2.2 2.2-4 5-4s5 1.8 5 4"/>
+                                  <path d="M8 9v3"/>
+                                  <path d="M16 9v3"/>
+                                  <path d="M9 12h6"/>
+                                  <path d="M9 15h6"/>
+                                  <path d="M10 18h4"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Kill player</div>
+                                <div class="modalSub">Mata al jugador seleccionado.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldMini">
+                              <span>Confirmación</span>
+                              <div class="miniConfirmText">¿Estás seguro de killear al usuario?</div>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="killCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="killConfirm" class="btnDangerOutline btnWide" type="button">CONFIRMAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- Revive player mini modal -->
+                      <div id="reviveModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Revive player">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M20 12a8 8 0 1 1-8-8"/>
+                                  <path d="M20 4v8h-8"/>
+                                  <path d="M12 8v8"/>
+                                  <path d="M8 12h8"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Revive player</div>
+                                <div class="modalSub">Revivir al jugador seleccionado.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldMini">
+                              <span>Confirmación</span>
+                              <div class="miniConfirmText">¿Estás seguro de revivir al usuario?</div>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="reviveCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="reviveConfirm" class="btnDangerOutline btnWide" type="button">CONFIRMAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- Change skin mini modal -->
+                      <div id="skinModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Change skin">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M16 4l4 4-7 7H9V9l7-7z"/>
+                                  <path d="M14 6l4 4"/>
+                                  <path d="M3 21h6"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Change skin</div>
+                                <div class="modalSub">Abrir menú de ropa en el jugador seleccionado.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldMini">
+                              <span>Confirmación</span>
+                              <div class="miniConfirmText">¿Estás seguro de darle el menú de ropa al usuario?</div>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="skinCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="skinConfirm" class="btnDangerOutline btnWide" type="button">CONFIRMAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- Freeze player mini modal -->
+                      <div id="freezeModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Freeze player">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M12 2v20"/>
+                                  <path d="M5 5l14 14"/>
+                                  <path d="M19 5L5 19"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Freeze player</div>
+                                <div class="modalSub">Congela o descongela al jugador seleccionado.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldMini">
+                              <span>Confirmación</span>
+                              <div class="miniConfirmText">¿Estás seguro de congelar al usuario?</div>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="freezeCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="freezeConfirm" class="btnDangerOutline btnWide" type="button">CONFIRMAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- Teleport to player mini modal -->
+                      <div id="tpModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Teleport to player">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/>
+                                  <path d="M12 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Teleport to player</div>
+                                <div class="modalSub">Te teleporta al jugador seleccionado.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldMini">
+                              <span>Confirmación</span>
+                              <div class="miniConfirmText">¿Estás seguro de hacerte tp al usuario?</div>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="tpCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="tpConfirm" class="btnDangerOutline btnWide" type="button">CONFIRMAR</button>
+                          </div>
+
+                        </div>
+                      </div>
+
+                      <!-- Bring here mini modal -->
+                      <div id="bringModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Bring here">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/>
+                                  <path d="M12 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Bring here</div>
+                                <div class="modalSub">Teleporta al jugador hacia tu posición.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="fieldMini">
+                              <span>Confirmación</span>
+                              <div class="miniConfirmText">¿Estás seguro de hacerle tp al usuario hacia a ti?</div>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="bringCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="bringConfirm" class="btnDangerOutline btnWide" type="button">CONFIRMAR</button>
+                          </div>
+                        </div>
+                      </div>
+
+
+
+
+                      <!-- Ban mini modal -->
+                      <div id="banModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Ban from server">
+                        <div class="modalCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">⛔</div>
+                              <div>
+                                <div class="modalTitle">Ban from server</div>
+                                <div class="modalSub">Impide que vuelva a conectarse con sus identificadores.</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <label class="fieldMini">
+                              <span>Razón del baneo</span>
+                              <textarea id="banReason" placeholder="Escribe la razón del baneo..." maxlength="255"></textarea>
+                            </label>
+                            <div class="fieldMini">
+                              <span>Baneo permanente</span>
+                              <label class="switch"><input id="banPermanent" type="checkbox" /><span class="slider"></span></label>
+                            </div>
+                            <label id="banDateWrap" class="fieldMini">
+                              <span>Fecha de fin del baneo</span>
+                              <input id="banDate" type="datetime-local" />
+                            </label>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="banCancel" class="btnGhost btnWide" type="button">CANCELAR</button>
+                            <button id="banConfirm" class="btnDangerOutline btnWide" type="button">CONFIRMAR BANEO</button>
+                          </div>
+                        </div>
+                      </div>
+
+<!-- Announcements modal -->
+                      <div id="announceModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Create announcement">
+                        <div class="modalCard announceCard">
+                          <div class="modalHead">
+                            <div class="modalTitleRow">
+                              <div class="modalIcon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M4 4h16"/>
+                                  <path d="M4 10h16"/>
+                                  <path d="M4 16h10"/>
+                                  <path d="M18 14v6"/>
+                                  <path d="M15 17h6"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div class="modalTitle">Announcements</div>
+                                <div class="modalSub">Title and description</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="modalBody">
+                            <div class="announceForm">
+                              <label class="fieldMini">
+                                <span>Title</span>
+                                <input id="aTitle" type="text" maxlength="60" autocomplete="off" />
+                              </label>
+                              <label class="fieldMini">
+                                <span>Description</span>
+                                <textarea id="aDesc" rows="4" maxlength="500"></textarea>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div class="modalFooter">
+                            <button id="aCancel" class="btnGhost btnWide" type="button">CANCEL</button>
+                            <button id="aSend" class="btnPrimary btnWide" type="button">CONFIRM</button>
+                          </div>
+                        </div>
+                      </div>
+                    </main>
+                  </div>
+                </div>
+
+                <div id="toast" class="toast hidden"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint">ESC para cerrar</div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="quickMenu" class="quickMenuOverlay hidden">
+    <div class="qmCard" role="dialog" aria-modal="true" aria-label="Menú rápido">
+      <!-- Header -->
+      <div class="qmHeader">
+        <div class="qmHeaderLeft">
+          <svg class="qmLocateIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="2" x2="12" y2="5"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="5" y2="12"/>
+            <line x1="19" y1="12" x2="22" y2="12"/>
+            <circle cx="12" cy="12" r="7" class="locateOuterRing"/>
+            <circle cx="12" cy="12" r="3" class="locateCenterDot"/>
+          </svg>
+          <span class="qmTitle">Menú rápido</span>
+        </div>
+        <div class="qmHeaderRight">
+          <span id="qmResetPosBtn" class="qmHeaderIcon" title="Restablecer posición (Centro)">⬍</span>
+          <span id="qmDragHandle" class="qmHeaderIcon qmDragHandle" title="Mantén pulsado y arrastra para mover">✥</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="qmTabs">
+        <button class="qmTab isActive" data-qmtab="principal" type="button">Principal</button>
+        <button class="qmTab" data-qmtab="alternadores" type="button">Alternadores</button>
+        <button class="qmTab" data-qmtab="visuales" type="button">Visuales</button>
+        <button class="qmTab" data-qmtab="tuning" type="button">Tuning</button>
+        <button class="qmTab" data-qmtab="limpieza" type="button">Limpieza / Anti-Spam</button>
+        <button class="qmTab" data-qmtab="servidor" type="button">Servidor</button>
+        <button class="qmTab" data-qmtab="coordenadas" type="button">Coordenadas</button>
+      </div>
+
+      <!-- Tab Content 1: Principal -->
+      <div id="qmtab-principal" class="qmTabPane">
+        <div class="qmList">
+          <div class="qmRow" data-qmaction="kill">
+            <div class="qmRowLeft"><svg class="qmIcon red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 3 2.1 5.5 5 6.6V18h4v-2.4c2.9-1.1 5-3.6 5-6.6a7 7 0 0 0-7-7z"/><path d="M10 18v3h4v-3"/><circle cx="9" cy="9" r="1.5"/><circle cx="15" cy="9" r="1.5"/></svg><span class="qmRowLabel">Matar:</span> <span class="qmRowTarget">Propio</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="revive">
+            <div class="qmRowLeft"><svg class="qmIcon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 8v6M9 11h6"/></svg><span class="qmRowLabel">Revivir:</span> <span class="qmRowTarget">Propio</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="spawnveh">
+            <div class="qmRowLeft"><svg class="qmIcon blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="qmRowLabel">Generar:</span> <span class="qmRowTarget">Vehículo</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="multistream">
+            <div class="qmRowLeft"><svg class="qmIcon cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4M8 21h8"/></svg><span class="qmRowLabel">Abrir Transmisión Del Jugador:</span> <span class="qmRowTarget">Jugador</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="givekeys">
+            <div class="qmRowLeft"><svg class="qmIcon orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3M18.5 4.5l3 3"/></svg><span class="qmRowLabel">Dar Llave De Vehículo:</span> <span class="qmRowTarget">Más Cercano</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="unlockveh">
+            <div class="qmRowLeft"><svg class="qmIcon emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg><span class="qmRowLabel">Desbloquear Puertas Del Vehículo:</span> <span class="qmRowTarget">Más Cercano</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="fixveh">
+            <div class="qmRowLeft"><svg class="qmIcon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="qmRowLabel">Reparar Vehículo:</span> <span class="qmRowTarget">Propio</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="flipveh">
+            <div class="qmRowLeft"><svg class="qmIcon orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg><span class="qmRowLabel">Enderezar Vehículo:</span> <span class="qmRowTarget">Propio</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="delveh">
+            <div class="qmRowLeft"><svg class="qmIcon red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg><span class="qmRowLabel">Eliminar Vehículos:</span> <span class="qmRowTarget">Todo el Servidor</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="tpback">
+            <div class="qmRowLeft"><svg class="qmIcon purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg><span class="qmRowLabel">Teletransportar:</span> <span class="qmRowTarget">Back</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="locations">
+            <div class="qmRowLeft"><svg class="qmIcon cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="qmRowLabel">Ubicaciones:</span> <span id="qmLocLabel" class="qmRowTarget">Police Station</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="clothing">
+            <div class="qmRowLeft"><svg class="qmIcon orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg><span class="qmRowLabel">Menú De Ropa:</span> <span class="qmRowTarget">Propio</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="copycoords">
+            <div class="qmRowLeft"><svg class="qmIcon blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="qmRowLabel">Copiar Coordenadas:</span> <span id="qmCoordsType" class="qmRowTarget">Vector3</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="inventory">
+            <div class="qmRowLeft"><svg class="qmIcon red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M8 12h8"/><path d="M10 16h4"/></svg><span class="qmRowLabel">Abrir Inventario:</span> <span class="qmRowTarget">Propio</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="tpm">
+            <div class="qmRowLeft"><svg class="qmIcon purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><span class="qmRowLabel">Teletransportar:</span> <span class="qmRowTarget">Al Marcador (TPM)</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="cleanveh">
+            <div class="qmRowLeft"><svg class="qmIcon cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="qmRowLabel">Lavar Vehículo:</span> <span class="qmRowTarget">Más Cercano</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="armor">
+            <div class="qmRowLeft"><svg class="qmIcon blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span class="qmRowLabel">Armadura 100%:</span> <span class="qmRowTarget">Propio</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="clearinv">
+            <div class="qmRowLeft"><svg class="qmIcon red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg><span class="qmRowLabel">Vaciar Inventario:</span> <span class="qmRowTarget">Propio</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="refillammo">
+            <div class="qmRowLeft"><svg class="qmIcon orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg><span class="qmRowLabel">Recargar Munición:</span> <span class="qmRowTarget">Arma Actual</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="heal">
+            <div class="qmRowLeft"><svg class="qmIcon blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span class="qmRowLabel">Salud 100%:</span> <span class="qmRowTarget">Propio</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Limpieza & Anti-Spam -->
+      <div id="qmtab-limpieza" class="qmTabPane hidden">
+        <div class="qmList">
+          <div class="qmRow" data-qmaction="clearall">
+            <div class="qmRowLeft"><svg class="qmIcon red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="qmRowLabel">Clear All Emergencia:</span> <span class="qmRowTarget">Restaurar Server</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="panicmode">
+            <div class="qmRowLeft"><svg class="qmIcon magenta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"/></svg><span class="qmRowLabel">Modo Pánico:</span> <span class="qmRowTarget">Congelar Server</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="deleteraycast">
+            <div class="qmRowLeft"><svg class="qmIcon orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg><span class="qmRowLabel">Eliminar Con La Mira:</span> <span class="qmRowTarget">Entidad Apuntada</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="softclear">
+            <div class="qmRowLeft"><svg class="qmIcon cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="qmRowLabel">Soft Clear Área:</span> <span class="qmRowTarget">Radio 30m</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="hardclear">
+            <div class="qmRowLeft"><svg class="qmIcon purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span class="qmRowLabel">Hard Clear Área:</span> <span class="qmRowTarget">Radio 150m</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="droppedweapons">
+            <div class="qmRowLeft"><svg class="qmIcon yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v5L3 16v-5z"/><path d="M12 11v6"/></svg><span class="qmRowLabel">Borrar Armas Caídas:</span> <span class="qmRowTarget">Suelo Mapa</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Servidor -->
+      <div id="qmtab-servidor" class="qmTabPane hidden">
+        <div class="qmList">
+          <div class="qmRow" data-qmaction="purgeworldcars">
+            <div class="qmRowLeft"><svg class="qmIcon red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span class="qmRowLabel">Purga De Vehículos:</span> <span class="qmRowTarget">Servidor</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="purgeworldpeds">
+            <div class="qmRowLeft"><svg class="qmIcon orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg><span class="qmRowLabel">Purga De PNJ / Peds:</span> <span class="qmRowTarget">Servidor</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="purgeworldprops">
+            <div class="qmRowLeft"><svg class="qmIcon yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span class="qmRowLabel">Purga De Props:</span> <span class="qmRowTarget">Servidor</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="blackout">
+            <div class="qmRowLeft"><svg class="qmIcon purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg><span class="qmRowLabel">Blackout Total:</span> <span class="qmRowTarget">Apagón Ciudad</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="bringall">
+            <div class="qmRowLeft"><svg class="qmIcon cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="qmRowLabel">Bring All:</span> <span class="qmRowTarget">Traer A Todos</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="revivezone">
+            <div class="qmRowLeft"><svg class="qmIcon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 8v6M9 11h6"/></svg><span class="qmRowLabel">Zona De Reanimación:</span> <span class="qmRowTarget">Área 50m</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="healzone">
+            <div class="qmRowLeft"><svg class="qmIcon blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span class="qmRowLabel">Zona De Curación:</span> <span class="qmRowTarget">Área 50m</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="kickall">
+            <div class="qmRowLeft"><svg class="qmIcon red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span class="qmRowLabel">Kick All:</span> <span class="qmRowTarget">Expulsar Todos</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="time">
+            <div class="qmRowLeft"><svg class="qmIcon magenta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="qmRowLabel">Hora Del Servidor:</span> <span id="qmTimeLabel" class="qmRowTarget">12:00</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <div class="qmRow" data-qmaction="weather">
+            <div class="qmRowLeft"><svg class="qmIcon cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="qmRowLabel">Clima Del Servidor:</span> <span id="qmWeatherLabel" class="qmRowTarget">Limpiar</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 2: Alternadores (Toggles) -->
+      <div id="qmtab-alternadores" class="qmTabPane hidden">
+        <div class="qmList">
+          <div class="qmRow" data-qmtoggle="noclip">
+            <div class="qmRowLeft"><svg class="qmIcon cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L3 12.5V19h6.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg><span class="qmRowLabel">Noclip</span></div>
+            <span class="qmToggleDot" id="qmdot-noclip"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="godmode">
+            <div class="qmRowLeft"><svg class="qmIcon orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span class="qmRowLabel">Modo Dios</span></div>
+            <span class="qmToggleDot" id="qmdot-godmode"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="duty">
+            <div class="qmRowLeft"><svg class="qmIcon blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg><span class="qmRowLabel">Servicio Staff (Duty)</span></div>
+            <span class="qmToggleDot" id="qmdot-duty"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="streamermode">
+            <div class="qmRowLeft"><svg class="qmIcon purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg><span class="qmRowLabel">Modo Streamer (Sigiloso)</span></div>
+            <span class="qmToggleDot" id="qmdot-streamermode"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="headlight">
+            <div class="qmRowLeft"><svg class="qmIcon white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6h-2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Z"/><path d="M14 9H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h10"/><path d="M22 9l2-2M22 15l2 2"/></svg><span class="qmRowLabel">Luz Frontal</span></div>
+            <span class="qmToggleDot" id="qmdot-headlight"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="tags">
+            <div class="qmRowLeft"><svg class="qmIcon blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M7 9h4M7 13h10M7 17h6"/></svg><span class="qmRowLabel">Ver Nombres De Jugadores</span></div>
+            <span class="qmToggleDot" id="qmdot-tags"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="invisibility">
+            <div class="qmRowLeft"><svg class="qmIcon purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg><span class="qmRowLabel">Invisibilidad</span></div>
+            <span class="qmToggleDot" id="qmdot-invisibility"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="inspector">
+            <div class="qmRowLeft"><svg class="qmIcon emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="qmRowLabel">Inspector De Entidades</span></div>
+            <span class="qmToggleDot" id="qmdot-inspector"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="superjump">
+            <div class="qmRowLeft"><svg class="qmIcon magenta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5l-5-3-5 3M17 19l-5 3-5-3"/></svg><span class="qmRowLabel">Super Salto</span></div>
+            <span class="qmToggleDot" id="qmdot-superjump"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="infammo">
+            <div class="qmRowLeft"><svg class="qmIcon orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg><span class="qmRowLabel">Munición Infinita</span></div>
+            <span class="qmToggleDot" id="qmdot-infammo"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="infstamina">
+            <div class="qmRowLeft"><svg class="qmIcon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span class="qmRowLabel">Estamina Infinita</span></div>
+            <span class="qmToggleDot" id="qmdot-infstamina"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="nofalldamage">
+            <div class="qmRowLeft"><svg class="qmIcon cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="qmRowLabel">Ignorar Daño De Caída</span></div>
+            <span class="qmToggleDot" id="qmdot-nofalldamage"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="enginealwayson">
+            <div class="qmRowLeft"><svg class="qmIcon yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="qmRowLabel">Vehículo Siempre Encendido</span></div>
+            <span class="qmToggleDot" id="qmdot-enginealwayson"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="nightvision">
+            <div class="qmRowLeft"><svg class="qmIcon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="qmRowLabel">Visión Nocturna</span></div>
+            <span class="qmToggleDot" id="qmdot-nightvision"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="thermalvision">
+            <div class="qmRowLeft"><svg class="qmIcon red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span class="qmRowLabel">Visión Térmica</span></div>
+            <span class="qmToggleDot" id="qmdot-thermalvision"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="showcoords">
+            <div class="qmRowLeft"><svg class="qmIcon cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="qmRowLabel">Mostrar Coordenadas</span></div>
+            <span class="qmToggleDot" id="qmdot-showcoords"></span>
+          </div>
+
+          <div class="qmRow" data-qmtoggle="speedboost">
+            <div class="qmRowLeft"><svg class="qmIcon magenta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></polygon></svg><span class="qmRowLabel">Speed Boost:</span> <span id="qmSpeedLabel" class="qmRowTarget">Off</span></div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="qmtab-visuales" class="qmTabPane hidden">
+        <div class="qmList">
+          <div class="qmRow" data-qmtoggle="skeletonplayers">
+            <div class="qmRowLeft"><span class="qmRowIcon">🦴</span><span class="qmRowLabel">Esqueletos Jugadores</span></div>
+            <span class="qmToggleDot" id="qmdot-skeletonplayers"></span>
+          </div>
+          <div class="qmRow" data-qmtoggle="skeletonnpcs">
+            <div class="qmRowLeft"><span class="qmRowIcon">💀</span><span class="qmRowLabel">Esqueletos NPC / Peds</span></div>
+            <span class="qmToggleDot" id="qmdot-skeletonnpcs"></span>
+          </div>
+          <div class="qmRow" data-qmtoggle="aimbot">
+            <div class="qmRowLeft"><span class="qmRowIcon">🎯</span><span class="qmRowLabel">Aimbot Staff (solo whitelist)</span></div>
+            <span class="qmToggleDot" id="qmdot-aimbot"></span>
+          </div>
+          <div class="qmRow" data-qmtoggle="flyingpunch">
+            <div class="qmRowLeft"><span class="qmRowIcon">🥊</span><span class="qmRowLabel">Puñetazo Volador</span></div>
+            <span class="qmToggleDot" id="qmdot-flyingpunch"></span>
+          </div>
+          <div class="qmRow" data-qmtoggle="yeetcars">
+            <div class="qmRowLeft"><span class="qmRowIcon">🚗</span><span class="qmRowLabel">Coger Coches / Mandar Volando (E)</span></div>
+            <span class="qmToggleDot" id="qmdot-yeetcars"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 3: Tuning -->
+      <div id="qmtab-tuning" class="qmTabPane hidden">
+        <div id="qmTuningNoVeh" class="qmNoVehCard">
+          <div class="qmNoVehIcon">🚗🚫</div>
+          <div class="qmNoVehText">You are not in a vehicle</div>
+        </div>
+        <div id="qmTuningControls" class="qmList hidden">
+          <!-- Reparar Vehículo -->
+          <div class="qmRow" data-qmtuneaction="repair">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon green">🔧</span>
+              <span class="qmRowLabel">Reparar Vehículo:</span>
+              <span id="qmValRepair" class="qmRowTarget">0</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Motor -->
+          <div class="qmRow" data-qmtunemod="11">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon orange">🏎️</span>
+              <span class="qmRowLabel">Motor:</span>
+              <span id="qmValMotor" class="qmRowTarget">0/4: 0</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Frenos -->
+          <div class="qmRow" data-qmtunemod="12">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon red">🛑</span>
+              <span class="qmRowLabel">Frenos:</span>
+              <span id="qmValFrenos" class="qmRowTarget">0/3: 0</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Suspensión -->
+          <div class="qmRow" data-qmtunemod="15">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon purple">🪢</span>
+              <span class="qmRowLabel">Suspensión:</span>
+              <span id="qmValSuspension" class="qmRowTarget">0/4: 0</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Armadura -->
+          <div class="qmRow" data-qmtunemod="16">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon blue">🛡️</span>
+              <span class="qmRowLabel">Armadura:</span>
+              <span id="qmValArmadura" class="qmRowTarget">0/5: 0</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Transmisión -->
+          <div class="qmRow" data-qmtunemod="13">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon cyan">⚙️</span>
+              <span class="qmRowLabel">Transmisión:</span>
+              <span id="qmValTransmision" class="qmRowTarget">0/3: 0</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Turbo -->
+          <div class="qmRow" data-qmtunetoggle="turbo">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon cyan">🌀</span>
+              <span class="qmRowLabel">Turbo</span>
+            </div>
+            <span class="qmToggleDot" id="qmdot-turbo"></span>
+          </div>
+
+          <!-- Alerón / Spoiler -->
+          <div class="qmRow" data-qmtunemod="0">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon orange">🛞</span>
+              <span class="qmRowLabel">Alerón / Spoiler:</span>
+              <span id="qmValSpoiler" class="qmRowTarget">0/0: Stock</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Parachoques Delantero -->
+          <div class="qmRow" data-qmtunemod="1">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon emerald">🚘</span>
+              <span class="qmRowLabel">Parachoques Delantero:</span>
+              <span id="qmValBumperF" class="qmRowTarget">0/0: Stock</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Capó / Hood -->
+          <div class="qmRow" data-qmtunemod="7">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon white">🚘</span>
+              <span class="qmRowLabel">Capó:</span>
+              <span id="qmValHood" class="qmRowTarget">0/0: Stock</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Color Primario -->
+          <div class="qmRow" data-qmtunecolor="primary">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon red">🎨</span>
+              <span class="qmRowLabel">Color Primario:</span>
+              <span id="qmValColorP" class="qmRowTarget">Negro</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Color Secundario -->
+          <div class="qmRow" data-qmtunecolor="secondary">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon magenta">🎨</span>
+              <span class="qmRowLabel">Color Secundario:</span>
+              <span id="qmValColorS" class="qmRowTarget">Negro</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Tinte de Cristales -->
+          <div class="qmRow" data-qmtuneaction="windowtint">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon cyan">🪟</span>
+              <span class="qmRowLabel">Tinte Cristales:</span>
+              <span id="qmValWindowTint" class="qmRowTarget">Stock</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+
+          <!-- Extras del Vehículo -->
+          <div class="qmRow" data-qmtuneaction="extras">
+            <div class="qmRowLeft">
+              <span class="qmRowIcon orange">🧩</span>
+              <span class="qmRowLabel">Extras del Vehículo:</span>
+              <span id="qmValExtra" class="qmRowTarget">Extra 1 (ON)</span>
+            </div>
+            <div class="qmRowNav"><button class="qmNavBtn qmNavPrev" type="button" title="Anterior">‹</button><button class="qmNavBtn qmNavNext" type="button" title="Siguiente">›</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 4: Historial De Coordenadas -->
+      <div id="qmtab-coordenadas" class="qmTabPane hidden">
+        <div class="qmCoordsActions">
+          <button id="qmSaveCurrentCoordsBtn" class="qmCoordsBtn primary" type="button">📍 Guardar Posición Actual</button>
+          <button id="qmClearCoordsHistBtn" class="qmCoordsBtn danger" type="button">🗑️ Limpiar Historial</button>
+        </div>
+        <div id="qmCoordsList" class="qmCoordsGrid">
+          <div class="qmEmptyCoords">No hay coordenadas guardadas aún.</div>
+        </div>
+      </div>
+
+      <!-- Footer Bar -->
+      <div class="qmFooter">
+        <div class="qmFootLeft">
+          <span class="qmKbd">ALT</span>
+          <span>Toggle Control</span>
+        </div>
+        <div class="qmFootRight">
+          <span class="qmBrandLogo">LUXU / ZYRA STAFF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Onscreen Coordinates HUD Widget -->
+  <div id="liveCoordsHud" class="liveCoordsHud hidden">
+    <div class="coordsHudHeader">
+      <span class="coordsHudIcon">📍</span>
+      <span class="coordsHudTitle">Coordenadas en Vivo</span>
+      <span class="coordsHudHeading" id="hudHeadingVal">0.0°</span>
+    </div>
+    <div class="coordsHudRow" id="hudV3Row" title="Haz clic para copiar Vector3">
+      <span class="coordsHudLabel">V3:</span>
+      <span id="hudV3Val" class="coordsHudVal">vector3(0, 0, 0)</span>
+    </div>
+    <div class="coordsHudRow" id="hudV4Row" title="Haz clic para copiar Vector4">
+      <span class="coordsHudLabel">V4:</span>
+      <span id="hudV4Val" class="coordsHudVal">vector4(0, 0, 0, 0)</span>
+    </div>
+  </div>
+
+  <!-- Global announcement popup (shows even if the panel is closed) -->
+  <div id="globalAnnounce" class="globalAnnounce hidden" aria-live="polite">
+    <div class="globalAnnounceCard" role="status" aria-atomic="true">
+      <div id="gaTitle" class="gaTitle">Title</div>
+      <div id="gaDesc" class="gaDesc">Description</div>
+    </div>
+  </div>
+
+  <!-- Player Ban Confirmation Modal (Estilo Imagen 2) -->
+  <div id="playerBanModal" class="modalOverlay hidden">
+    <div class="banModalCard">
+      <div class="banModalHeaderPill">BANEAR JUGADOR</div>
+      <div class="banModalQuestion">¿Estás seguro de que quieres banear a este jugador?</div>
+      <div id="banModalTargetInfo" class="banModalTargetInfo">P.FLZZ (#1)</div>
+      <div class="banModalField">
+        <input id="banModalReason" type="text" placeholder="Razón del baneo (opcional)..." autocomplete="off" />
+      </div>
+      <div class="banModalFooter">
+        <button id="banModalCancelBtn" class="btnBanCancel" type="button">CANCELAR</button>
+        <button id="banModalConfirmBtn" class="btnBanConfirm" type="button">BAN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+  <!-- Modal Prompt for Player ID (Picture 2 Styled F7 Quick Menu Modal) -->
+  <div id="qmIdPromptModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Introducir ID">
+    <div class="qmIdModalCard">
+      <div id="qmIdModalPillTitle" class="qmIdPillTitle">MATAR JUGADOR</div>
+      <div id="qmIdModalSubtitle" class="qmIdSubtitle">Introduce el ID del jugador al que deseas aplicar esta acción:</div>
+      <div class="qmIdInputWrap">
+        <input id="qmIdInput" type="number" class="qmIdInputField" placeholder="ID del jugador (Ej: 14)" min="1" autocomplete="off" />
+      </div>
+      <div class="qmIdModalActions">
+        <button id="qmIdConfirmBtn" class="qmIdBtnConfirm" type="button">EJECUTAR</button>
+        <button id="qmIdCancelBtn" class="qmIdBtnCancel" type="button">CANCELAR</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

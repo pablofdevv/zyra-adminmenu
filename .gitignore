@@ -1,0 +1,17 @@
+# Dependencias y entornos locales
+node_modules/
+.env
+.env.*
+
+# Logs y archivos de runtime
+*.log
+logs/*.json
+data/*.json
+
+# Paquetes y copias de seguridad
+*.zip
+*.bak
+*.bak-*
+
+# Ficheros del sistema operativo
+Thumbs.db

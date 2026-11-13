@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS `zyrastore_bans` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(100) NOT NULL DEFAULT '',
+  `license` VARCHAR(80) DEFAULT NULL,
+  `citizenid` VARCHAR(80) DEFAULT NULL,
+  `reason` VARCHAR(255) NOT NULL DEFAULT '',
+  `identifiers` LONGTEXT DEFAULT NULL,
+  `banned_by` VARCHAR(100) DEFAULT NULL,
+  `banned_by_license` VARCHAR(80) DEFAULT NULL,
+  `permanent` TINYINT(1) NOT NULL DEFAULT 0,
+  `expires_at` DATETIME DEFAULT NULL,
+  `active` TINYINT(1) NOT NULL DEFAULT 1,
+  `unbanned_by` VARCHAR(100) DEFAULT NULL,
+  `unbanned_at` DATETIME DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_zyrastore_bans_active` (`active`),
+  KEY `idx_zyrastore_bans_license` (`license`),
+  KEY `idx_zyrastore_bans_citizenid` (`citizenid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
